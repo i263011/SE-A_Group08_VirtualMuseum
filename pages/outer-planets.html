@@ -95,7 +95,37 @@
       <div class="exhibit-grid outer-planets-grid" id="outer-planets-grid" aria-live="polite"></div>
     </section>
 
-    <!-- 4. Wing Navigation Buttons -->
+    <!-- 4. Compare Two Giants Tool -->
+    <section class="panel-box compare-section" aria-labelledby="compare-heading">
+      <div class="compare-header">
+        <div class="badge-tag">Interactive Station</div>
+        <h2 id="compare-heading">Compare two giants</h2>
+        <p>
+          Pick two outer planets from the menus below to compare their type, gravity, cloud-top temperature, and number of moons side by side.
+        </p>
+      </div>
+
+      <div class="compare-controls">
+        <div class="compare-field">
+          <label for="compare-planet-a" class="control-label">Planet A</label>
+          <select id="compare-planet-a" class="museum-select">
+            <option value="">Choose a planet</option>
+          </select>
+        </div>
+
+        <div class="compare-field">
+          <label for="compare-planet-b" class="control-label">Planet B</label>
+          <select id="compare-planet-b" class="museum-select">
+            <option value="">Choose a planet</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Comparison message or side-by-side table filled by js/outer-planets.js -->
+      <div id="compare-output" class="compare-output" aria-live="polite"></div>
+    </section>
+
+    <!-- 5. Wing Navigation Buttons -->
     <section class="wing-nav-section" aria-label="Continue exploring Wing I">
       <a href="solar-system.html" class="gold-btn">Back to overview</a>
       <a href="inner-planets.html" class="gold-btn">Explore inner planets</a>
