@@ -38,32 +38,37 @@ select:focus-visible,
    2. SHARED HEADER LOCKUP & TAGLINE (Matches index.html masthead structure)
    -------------------------------------------------------------------------- */
 .brand-lockup {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: 0.9rem;
   margin: 0.35rem 0 0.4rem;
 }
 
 .logo-frame {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 2px solid var(--gold-main);
-  padding: 3px;
-  background: var(--bg-abyss);
+  width: 68px;
+  height: 68px;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
   flex-shrink: 0;
 }
 
-.logo-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
+.logo-frame canvas,
+.logo-frame svg,
+.logo-frame img,
+#rawLogoImg {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  display: block;
+  border-radius: 0;
+}
+
+.logo-frame img,
+#rawLogoImg {
+  filter: invert(1) sepia(0.55) saturate(2.1) hue-rotate(355deg) brightness(1.08);
+  mix-blend-mode: screen;
 }
 
 .brand-lockup .brand {
@@ -457,6 +462,78 @@ p {
 }
 
 /* --------------------------------------------------------------------------
+   ROOM NAVIGATION BAR (Bottom of main on all Wing III pages)
+   -------------------------------------------------------------------------- */
+.room-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(188, 158, 112, 0.35);
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 400;
+}
+
+.room-nav .outline-btn.room-nav-btn {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.75rem 1.4rem;
+  border: 1px solid var(--gold-main);
+  color: var(--gold-light);
+  text-decoration: none;
+  min-width: 220px;
+}
+
+.room-nav .outline-btn.room-nav-btn:hover {
+  background: var(--gold-main);
+  color: var(--bg-abyss);
+  border-color: var(--gold-light);
+}
+
+.room-nav .outline-btn.room-nav-btn:focus-visible {
+  outline: 3px solid var(--gold-light);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(1, 8, 20, 0.85), 4px 4px 0 var(--shadow-thick);
+}
+
+.room-nav-prev {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.room-nav-next {
+  align-items: flex-end;
+  text-align: right;
+  margin-left: auto;
+}
+
+.room-nav-dir {
+  font-family: 'Spectral', Georgia, serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold-main);
+}
+
+.room-nav-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.room-nav .outline-btn.room-nav-btn:hover .room-nav-dir {
+  color: var(--bg-abyss);
+}
+
+/* --------------------------------------------------------------------------
    9. RESPONSIVE & REDUCED MOTION
    -------------------------------------------------------------------------- */
 @media (max-width: 768px) {
@@ -477,6 +554,20 @@ p {
   .wing3-submenu-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .room-nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .room-nav .outline-btn.room-nav-btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .room-nav-next {
+    margin-left: 0;
   }
 }
 
