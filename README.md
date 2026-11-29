@@ -39,12 +39,12 @@ An open-access digital astronomy museum transforming astronomical data, deep-spa
 | Telescope Comparison Slider, Room-by-Room ISS Schematic & Microgravity Accordions | Interaction | `pages/telescopes.html`, `pages/rockets.html`, `pages/iss.html` | Azlan Khan Mehsud (26I-3010) |
 | Payload-to-Orbit Rocket Matcher & ISS Closed-Loop Life Support (ECLSS) Calculator | Logic & Calculation | `pages/rockets.html`, `pages/iss.html` | Azlan Khan Mehsud (26I-3010) |
 | Custom SVG Exhibit Illustrations, Accessible Modals & Responsive Grids (`wing4.css`) | Responsive & Accessible | `pages/telescopes.html`, `pages/rockets.html`, `pages/iss.html` | Azlan Khan Mehsud (26I-3010) |
-| Top 10 Must-See Exhibits Story Tour, Trivia Quiz & Saved Art Showcase | Data & Display | `pages/audio-tour.html`, `pages/quiz.html`, `pages/my-collection.html` | Muhammad Shoaib (26I-6528) |
+| Top 10 Must-See Exhibits Story Tour, Trivia Quiz & Saved Art Showcase | Data & Display | `pages/gift.html`, `pages/quiz.html`, `pages/my-collection.html` | Muhammad Shoaib (26I-6528) |
 | Interactive 10-Question Trivia Form & Visitor Pass Customization Input | Forms & Input | `pages/quiz.html`, `pages/my-collection.html` | Muhammad Shoaib (26I-6528) |
 | Cross-Site Saved Exhibits (`localStorage`) & High-Score Persistence | State & Memory | `pages/my-collection.html`, `pages/quiz.html` | Muhammad Shoaib (26I-6528) |
-| Web Speech API Audio Narration Controls & Printable Virtual Visitor Pass / Certificate | Interaction | `pages/audio-tour.html`, `pages/quiz.html`, `pages/my-collection.html` | Muhammad Shoaib (26I-6528) |
+| Web Speech API Audio Narration Controls & Printable Virtual Visitor Pass / Certificate | Interaction | `pages/gift.html`, `pages/quiz.html`, `pages/my-collection.html` | Muhammad Shoaib (26I-6528) |
 | Real-Time Trivia Score, Percentage & Astronomer Rank Evaluation | Logic & Calculation | `pages/quiz.html` | Muhammad Shoaib (26I-6528) |
-| Accessible Audio Tour Controls, Print-Ready Pass Styling & Responsive Layouts | Responsive & Accessible | `pages/audio-tour.html`, `pages/quiz.html`, `pages/my-collection.html` | Muhammad Shoaib (26I-6528) |
+| Provides Space related information based of user's birthday, Print-Ready Pass Styling & Responsive Layouts | Responsive & Accessible | `pages/gift.html`, `pages/quiz.html`, `pages/my-collection.html` | Muhammad Shoaib (26I-6528) |
 
 ## Contribution Table
 
