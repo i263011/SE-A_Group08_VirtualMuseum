@@ -113,14 +113,12 @@ header {
   color: var(--gold-main);
 }
 
-/* Pure CSS Brand Lockup (mix-blend-mode: screen + Golden Egg tint filter) */
-/* Shared Brand & Logo Lockup */
 .brand-lockup {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.9rem;
-  margin: 0.4rem 0 0.25rem;
+  margin: 0.3rem 0 1.2rem;
 }
 
 .logo-frame {
@@ -134,31 +132,21 @@ header {
 
 .logo-frame canvas,
 .logo-frame svg,
-.logo-frame .logo-ink,
 #rawLogoImg {
   width: 68px;
   height: 68px;
   object-fit: contain;
   display: block;
-  transition: transform 0.6s ease;
 }
 
-.logo-frame .logo-ink,
 #rawLogoImg {
-  mix-blend-mode: screen;
   filter: invert(1) sepia(0.55) saturate(2.1) hue-rotate(355deg) brightness(1.08);
-}
-
-.brand-lockup:hover .logo-frame canvas,
-.brand-lockup:hover .logo-frame svg,
-.brand-lockup:hover .logo-frame .logo-ink,
-.brand-lockup:hover #rawLogoImg {
-  transform: rotate(15deg) scale(1.06);
+  mix-blend-mode: screen;
 }
 
 .brand {
-  font-size: 2.7rem;
-  letter-spacing: 6px;
+  font-size: 2.6rem;
+  letter-spacing: 5px;
   margin: 0;
   font-weight: bold;
   text-shadow: 2px 2px 0 var(--bg-abyss);
@@ -492,25 +480,15 @@ footer {
   .page-header h1 {
     font-size: 2rem;
   }
-
-  .panel-box {
-    padding: 1.4rem 1.1rem;
+  .logo-frame,
+  .logo-frame canvas,
+  .logo-frame svg,
+  #rawLogoImg {
+    width: 50px;
+    height: 50px;
   }
-
-  .nav-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  nav {
-    display: none;
-    flex-direction: column;
-    gap: 0.85rem;
-    margin-top: 1rem;
-  }
-
-  nav.open {
-    display: flex;
+  
+.spectrum-viewer {
+    height: 320px;
   }
 }
