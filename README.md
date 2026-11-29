@@ -39,10 +39,10 @@ An open-access digital astronomy museum transforming astronomical data, deep-spa
 | Telescope Comparison Slider, Room-by-Room ISS Schematic & Microgravity Accordions | Interaction | `pages/telescopes.html`, `pages/rockets.html`, `pages/iss.html` | Azlan Khan Mehsud (26I-3010) |
 | Payload-to-Orbit Rocket Matcher & ISS Closed-Loop Life Support (ECLSS) Calculator | Logic & Calculation | `pages/rockets.html`, `pages/iss.html` | Azlan Khan Mehsud (26I-3010) |
 | Custom SVG Exhibit Illustrations, Accessible Modals & Responsive Grids (`wing4.css`) | Responsive & Accessible | `pages/telescopes.html`, `pages/rockets.html`, `pages/iss.html` | Azlan Khan Mehsud (26I-3010) |
-| Top 10 Must-See Exhibits Story Tour, Trivia Quiz & Saved Art Showcase | Data & Display | `pages/gift.html`, `pages/quiz.html`, `pages/my-collection.html` | Muhammad Shoaib (26I-6528) |
+| Space Gift Showcase, Trivia Quiz & Saved Art Showcase | Data & Display | `pages/gift.html`, `pages/quiz.html`, `pages/my-collection.html` | Muhammad Shoaib (26I-6528) |
 | Interactive 10-Question Trivia Form & Visitor Pass Customization Input | Forms & Input | `pages/quiz.html`, `pages/my-collection.html` | Muhammad Shoaib (26I-6528) |
 | Cross-Site Saved Exhibits (`localStorage`) & High-Score Persistence | State & Memory | `pages/my-collection.html`, `pages/quiz.html` | Muhammad Shoaib (26I-6528) |
-| Web Speech API Audio Narration Controls & Printable Virtual Visitor Pass / Certificate | Interaction | `pages/gift.html`, `pages/quiz.html`, `pages/my-collection.html` | Muhammad Shoaib (26I-6528) |
+| Provides Space related information based of user's birthday | Interaction | `pages/gift.html`, `pages/quiz.html`, `pages/my-collection.html` | Muhammad Shoaib (26I-6528) |
 | Real-Time Trivia Score, Percentage & Astronomer Rank Evaluation | Logic & Calculation | `pages/quiz.html` | Muhammad Shoaib (26I-6528) |
 | Provides Space related information based of user's birthday, Print-Ready Pass Styling & Responsive Layouts | Responsive & Accessible | `pages/gift.html`, `pages/quiz.html`, `pages/my-collection.html` | Muhammad Shoaib (26I-6528) |
 
@@ -55,4 +55,4 @@ An open-access digital astronomy museum transforming astronomical data, deep-spa
 | Asad Rehman | 26I-3004 | `pages/deep-space.html`, `pages/stars-nebulae.html`, `pages/black-holes.html` | Deep Space Exhibition Hall with Inspect Modals & Bookmarking (`localStorage`), Interactive OBAFGKM Stellar Spectral Explorer, Black Hole Event Horizon Calculator & Sortable Galaxy Comparison Table |
 | Khurrum Irshad | 26I-3013 | `pages/exploration.html`, `pages/apollo-missions.html`, `pages/mars-rovers.html` | Chronological Space Race Vertical Timeline (including SUPARCO milestones), Keyboard-Accessible Apollo Mission Dossiers with Moon/Mars Weight Calculator, Sortable Mars Rovers & Voyager Probes Showcase with Sequential Wing Navigation |
 | Azlan Khan Mehsud | 26I-3010 | `pages/telescopes.html`, `pages/rockets.html`, `pages/iss.html` | Hubble vs. JWST Interactive Comparison Slider, To-Scale Rocket Height/Payload Lineup with Payload-to-Orbit Matcher & Launch Manifest Form, Room-by-Room ISS Tour with ECLSS Resource Calculator & Daily Astronaut Checklist |
-| Muhammad Shoaib | 26I-6528 | `pages/gift.html`, `pages/quiz.html`, `pages/my-collection.html` | Provides feedback based on the birthday entered,, 10-Question Space Trivia Quiz with Junior Astronomer Certificate, Saved Art Collection (`localStorage`) & Printable Virtual Visitor Pass |
+| Muhammad Shoaib | 26I-6528 | `pages/gift.html`, `pages/quiz.html`, `pages/my-collection.html` | Provides feedback based on the birthday entered, 10-Question Space Trivia Quiz with Junior Astronomer Certificate, Saved Art Collection (`localStorage`) & Printable Virtual Visitor Pass |
