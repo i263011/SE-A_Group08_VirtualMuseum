@@ -21,12 +21,12 @@ An open-access digital astronomy museum transforming astronomical data, deep-spa
 | Logarithmic/Linear Scale Toggle, Planet Search/Sort, Type Filters & Side-by-Side Giant Comparison | Interaction | `pages/solar-system.html`, `pages/inner-planets.html`, `pages/outer-planets.html` | Muhammad Bilal (26I-3011) |
 | Planetary Surface Gravity Weight Calculator | Logic & Calculation | `pages/inner-planets.html` | Muhammad Bilal (26I-3011) |
 | Responsive Wing I Layout, Mobile Menu Toggle & Accessible Detail Modals | Responsive & Accessible | `pages/solar-system.html`, `pages/inner-planets.html`, `pages/outer-planets.html` | Muhammad Bilal (26I-3011) |
-| Data-Driven Deep Space, Stellar Nursery & Black Hole Exhibit Cards | Data & Display | `pages/deep-space.html`, `pages/stars-nebulae.html`, `pages/black-holes.html` | Asad Rehman (26I-3004) |
-| Event Horizon Schwarzschild Radius Input Form & Validation | Forms & Input | `pages/black-holes.html` | Asad Rehman (26I-3004) |
-| Deep Space Exhibit Bookmarking (`localStorage`) | State & Memory | `pages/deep-space.html`, `pages/stars-nebulae.html`, `pages/black-holes.html` | Asad Rehman (26I-3004) |
-| Interactive OBAFGKM Spectral Class Explorer, Inspect Modals & Galaxy Comparison Table | Interaction | `pages/stars-nebulae.html`, `pages/black-holes.html` | Asad Rehman (26I-3004) |
-| Black Hole Event Horizon & Cosmic Distance Calculator | Logic & Calculation | `pages/black-holes.html` | Asad Rehman (26I-3004) |
-| Accessible Keyboard Tabs, Skip Links & Reduced-Motion Support (`wing2.css`) | Responsive & Accessible | `pages/deep-space.html`, `pages/stars-nebulae.html`, `pages/black-holes.html` | Asad Rehman (26I-3004) |
+| Data-Driven Deep Space, Stellar Nursery & Black Hole Exhibit Cards | Data & Display | `pages/deepspace.html`, `pages/starsnebulae.html`, `pages/blackholes.html` | Asad Rehman (26I-3004) |
+| Event Horizon Schwarzschild Radius Input Form & Validation | Forms & Input | `pages/blackholes.html` | Asad Rehman (26I-3004) |
+| Deep Space Exhibit Bookmarking (`localStorage`) | State & Memory | `pages/deepspace.html`, `pages/starsnebulae.html`, `pages/blackholes.html` | Asad Rehman (26I-3004) |
+| Interactive OBAFGKM Spectral Class Explorer, Inspect Modals & Galaxy Comparison Table | Interaction | `pages/starsnebulae.html`, `pages/blackholes.html` | Asad Rehman (26I-3004) |
+| Black Hole Event Horizon & Cosmic Distance Calculator | Logic & Calculation | `pages/blackholes.html` | Asad Rehman (26I-3004) |
+| Accessible Keyboard Tabs, Skip Links & Reduced-Motion Support (`wing2.css`) | Responsive & Accessible | `pages/deepspace.html`, `pages/starsnebulae.html`, `pages/blackholes.html` | Asad Rehman (26I-3004) |
 | Chronological Space Race Timeline, Apollo Dossiers & Rover/Probe Archive | Data & Display | `pages/exploration.html`, `pages/apollo-missions.html`, `pages/mars-rovers.html` | Khurrum Irshad (26I-3013) |
 | Validated Moon/Mars Weight Calculator Form with Unit Toggle (`kg`/`lb`) | Forms & Input | `pages/apollo-missions.html` | Khurrum Irshad (26I-3013) |
 | Exploration Milestone & Gravity Result Bookmarking (`localStorage`) | State & Memory | `pages/exploration.html`, `pages/apollo-missions.html`, `pages/mars-rovers.html` | Khurrum Irshad (26I-3013) |
@@ -52,7 +52,7 @@ An open-access digital astronomy museum transforming astronomical data, deep-spa
 | --- | --- | --- | --- |
 | Sara Parvez | 26I-3005 | `index.html`, `pages/map.html`, `pages/about.html` | WebGL Spiral Galaxy & Multi-Wavelength Spectrum Slider, Interactive 2D SVG Floor Plan & Custom Tour Route Calculator (`localStorage`), Dynamic Curator Directory with Wing Filter & Validated Curator Booking Form |
 | Muhammad Bilal | 26I-3011 | `pages/solar-system.html`, `pages/inner-planets.html`, `pages/outer-planets.html` | Logarithmic/Linear Planetary Scale Chart, Searchable & Sortable Terrestrial Planet Cards with Surface Gravity Weight Calculator, Outer Gas/Ice Giant Filter & Side-by-Side Comparison Tool |
-| Asad Rehman | 26I-3004 | `pages/deep-space.html`, `pages/stars-nebulae.html`, `pages/black-holes.html` | Deep Space Exhibition Hall with Inspect Modals & Bookmarking (`localStorage`), Interactive OBAFGKM Stellar Spectral Explorer, Black Hole Event Horizon Calculator & Sortable Galaxy Comparison Table |
+| Asad Rehman | 26I-3004 | `pages/deepspace.html`, `pages/starsnebulae.html`, `pages/blackholes.html` | Deep Space Exhibition Hall with Inspect Modals & Bookmarking (`localStorage`), Interactive OBAFGKM Stellar Spectral Explorer, Black Hole Event Horizon Calculator & Sortable Galaxy Comparison Table |
 | Khurrum Irshad | 26I-3013 | `pages/exploration.html`, `pages/apollo-missions.html`, `pages/mars-rovers.html` | Chronological Space Race Vertical Timeline (including SUPARCO milestones), Keyboard-Accessible Apollo Mission Dossiers with Moon/Mars Weight Calculator, Sortable Mars Rovers & Voyager Probes Showcase with Sequential Wing Navigation |
 | Azlan Khan Mehsud | 26I-3010 | `pages/telescopes.html`, `pages/rockets.html`, `pages/iss.html` | Hubble vs. JWST Interactive Comparison Slider, To-Scale Rocket Height/Payload Lineup with Payload-to-Orbit Matcher & Launch Manifest Form, Room-by-Room ISS Tour with ECLSS Resource Calculator & Daily Astronaut Checklist |
 | Muhammad Shoaib | 26I-6528 | `pages/gift.html`, `pages/quiz.html`, `pages/my-collection.html` | Provides feedback based on the birthday entered, 10-Question Space Trivia Quiz with Junior Astronomer Certificate, Saved Art Collection (`localStorage`) & Printable Virtual Visitor Pass |
