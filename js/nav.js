@@ -1,8 +1,17 @@
 /* ==========================================================================
-   STELLARIUM — SHARED NAVIGATION CONTROLLER (nav.js)
-   Handles the responsive mobile hamburger menu and logo fallback.
+   SHARED NAVIGATION CONTROLLER (nav.js)
+   This file contains TWO independent mobile-menu scripts for two page layouts:
+     1. HEAD layout  – uses #nav-toggle / #main-nav / class "nav-open"
+                       and includes a logo-image fallback.
+     2. MAIN layout  – uses #navToggle / #primaryNav / class "is-open"
+                       and handles .nav-toggle-label + MediaQueryList changes.
+   Each script runs in its own self-invoking function so their variables
+   never clash. Pages that use only one layout are unaffected by the other.
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   Script 1 — HEAD layout (#nav-toggle / #main-nav / "nav-open")
+   -------------------------------------------------------------------------- */
 (function initMuseumNavigation() {
   "use strict";
 
@@ -57,4 +66,59 @@
       setMenuOpen(false);
     }
   });
-})();
+}());
+
+/* --------------------------------------------------------------------------
+   Script 2 — MAIN layout (#navToggle / #primaryNav / "is-open")
+   -------------------------------------------------------------------------- */
+(function () {
+  const toggleBtn = document.getElementById('navToggle');
+  const nav = document.getElementById('primaryNav');
+  if (!toggleBtn || !nav) return;
+
+  const labelEl = toggleBtn.querySelector('.nav-toggle-label');
+  const desktopQuery = window.matchMedia('(min-width: 851px)');
+
+  function setMenuOpen(isOpen) {
+    nav.classList.toggle('is-open', isOpen);
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    if (labelEl) {
+      labelEl.textContent = isOpen ? 'Close' : 'Menu';
+    }
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    const isCurrentlyOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isCurrentlyOpen);
+  });
+
+  nav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (!desktopQuery.matches) {
+        setMenuOpen(false);
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+      const wasInsideNav = nav.contains(document.activeElement);
+      setMenuOpen(false);
+      if (wasInsideNav) {
+        toggleBtn.focus();
+      }
+    }
+  });
+
+  function handleViewportChange(e) {
+    if (e.matches) {
+      setMenuOpen(false);
+    }
+  }
+
+  if (typeof desktopQuery.addEventListener === 'function') {
+    desktopQuery.addEventListener('change', handleViewportChange);
+  } else if (typeof desktopQuery.addListener === 'function') {
+    desktopQuery.addListener(handleViewportChange);
+  }
+}());
