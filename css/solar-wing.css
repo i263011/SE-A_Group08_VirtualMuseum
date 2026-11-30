@@ -1,0 +1,773 @@
+/* ==========================================================================
+   STELLARIUM — WING I: OUR SOLAR SYSTEM STYLESHEET (solar-wing.css)
+   Loaded after style.css. Adds Wing I layout, responsive mobile menu,
+   accessibility focus outlines, image fallbacks, and scale chart styles.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. ACCESSIBILITY: VISIBLE KEYBOARD FOCUS OUTLINES
+   -------------------------------------------------------------------------- */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   2. HEADER BRAND LOCKUP & TAGLINE
+   -------------------------------------------------------------------------- */
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0.45rem 0 0.2rem;
+}
+
+.brand-lockup .brand {
+  margin: 0;
+}
+
+.brand-logo {
+  height: 68px;
+  width: 68px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--gold-main);
+  background-color: #ffffff;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.brand-logo-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 68px;
+  width: 68px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-main);
+  background-color: var(--bg-abyss);
+  color: var(--gold-light);
+  font-size: 1.5rem;
+}
+
+.tagline {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  color: var(--text-silver);
+  font-size: 1rem;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+/* Hamburger button is hidden on desktop screens */
+.nav-toggle {
+  display: none;
+  margin: 0.5rem auto 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. WING I SECTION HEADINGS & EXHIBIT CARDS
+   -------------------------------------------------------------------------- */
+.section-heading {
+  font-size: 1.9rem;
+  text-align: center;
+  margin-bottom: 1.8rem;
+  letter-spacing: 0.5px;
+}
+
+.solar-highlights-grid {
+  margin-bottom: 3rem;
+}
+
+.media-frame {
+  position: relative;
+  margin-bottom: 1.2rem;
+}
+
+.media-frame img {
+  margin-bottom: 0;
+}
+
+/* Styled placeholder shown when an online image fails to load */
+.img-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 210px;
+  padding: 1.2rem;
+  background: linear-gradient(135deg, var(--bg-abyss), #092a59);
+  border: 1px dashed var(--gold-main);
+  color: var(--gold-light);
+  text-align: center;
+}
+
+.img-fallback-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.img-fallback-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.img-fallback-caption {
+  font-size: 0.85rem;
+  color: var(--text-silver);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+/* Heart Save Button */
+.save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.save-btn .heart-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.save-btn.is-saved {
+  background: var(--gold-light);
+  color: var(--bg-abyss);
+  border-color: var(--gold-light);
+  font-weight: 700;
+}
+
+.save-feedback {
+  font-size: 0.88rem;
+  min-height: 1.3em;
+  color: var(--gold-light);
+}
+
+.save-feedback.is-error {
+  color: #ffb4a2;
+  background: rgba(120, 20, 20, 0.35);
+  border: 1px solid #ffb4a2;
+  padding: 0.45rem 0.7rem;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   4. SCALE COMPARISON CHART
+   -------------------------------------------------------------------------- */
+.scale-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.scale-header h2 {
+  font-size: 1.9rem;
+  margin: 0.3rem 0 0.6rem;
+}
+
+.scale-header p {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.scale-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+}
+
+.scale-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.scale-bar-btn {
+  display: grid;
+  grid-template-columns: 110px 1fr 125px;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  background: var(--bg-abyss);
+  border: 1px solid rgba(188, 158, 112, 0.35);
+  color: var(--text-silver);
+  font-family: 'Spectral', Georgia, serif;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.scale-bar-btn:hover {
+  border-color: var(--gold-light);
+  background: rgba(4, 30, 66, 0.85);
+}
+
+.scale-bar-btn.selected {
+  border-color: var(--gold-light);
+  background: rgba(188, 158, 112, 0.16);
+}
+
+.scale-label {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.scale-track {
+  display: block;
+  width: 100%;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(188, 158, 112, 0.28);
+  overflow: hidden;
+}
+
+.scale-fill {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+  transition: width 0.35s ease;
+}
+
+.scale-bar-btn[data-body-id="sun"] .scale-fill {
+  background: linear-gradient(90deg, #e08a2b, #ffd57e);
+}
+
+.scale-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-silver);
+  font-size: 0.9rem;
+}
+
+.scale-readout {
+  margin-top: 1.4rem;
+  padding: 0.9rem 1.2rem;
+  background: var(--bg-abyss);
+  border: 1px solid var(--gold-dark);
+  color: var(--gold-light);
+  text-align: center;
+  font-size: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. WING NAVIGATION LINKS & STATUS MESSAGES
+   -------------------------------------------------------------------------- */
+.wing-nav-section {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.status-message {
+  padding: 1.2rem 1.5rem;
+  background: var(--bg-abyss);
+  border: 1px solid var(--gold-main);
+  color: var(--gold-light);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   6. RESPONSIVE BREAKPOINTS (MOBILE <= 850px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 850px) {
+  .brand-lockup {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .brand-logo,
+  .brand-logo-fallback {
+    height: 56px;
+    width: 56px;
+  }
+
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  nav {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+  }
+
+  nav.nav-open {
+    display: flex;
+  }
+
+  .page-header,
+  .panel-box {
+    padding: 1.4rem;
+  }
+
+  .page-header h1 {
+    font-size: 2rem;
+  }
+
+  .scale-bar-btn {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 0.4rem 0.8rem;
+  }
+
+  .scale-label {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .scale-value {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .scale-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .wing-nav-section .gold-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ==========================================================================
+   7. INNER ROCKY PLANETS PAGE (inner-planets.html)
+   Appended styles for search/sort controls, 2x2 planet grid, weight
+   calculator panel, and detail modal content.
+   ========================================================================== */
+
+/* Extend existing keyboard focus outline to form inputs and select menus */
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+/* Search & Sort Toolbar */
+.controls-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+  padding: 1.2rem 1.5rem;
+  background: var(--panel-oxford);
+  border: 2px solid var(--gold-main);
+  box-shadow: 8px 8px 0 var(--shadow-thick);
+}
+
+.search-group,
+.sort-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.search-group {
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+.sort-group {
+  flex: 0 1 250px;
+}
+
+.control-label {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  font-weight: 700;
+}
+
+.museum-input,
+.museum-select {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  background: var(--bg-abyss);
+  color: var(--text-silver);
+  border: 1px solid var(--gold-main);
+  font-family: 'Spectral', Georgia, serif;
+  font-size: 1rem;
+  box-shadow: 3px 3px 0 var(--shadow-thick);
+}
+
+.museum-input::placeholder {
+  color: rgba(196, 196, 196, 0.65);
+}
+
+/* 2 x 2 Planet Card Grid on Desktop */
+.inner-planets-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 3rem;
+}
+
+.inner-planets-grid .status-message {
+  grid-column: 1 / -1;
+}
+
+.details-btn {
+  width: 100%;
+}
+
+/* Weight Calculator Panel */
+.weight-panel-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.weight-panel-header h2 {
+  font-size: 1.9rem;
+  margin: 0.3rem 0 0.5rem;
+}
+
+.weight-panel-header p {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.weight-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.weight-input-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  width: 100%;
+  max-width: 520px;
+}
+
+.weight-field {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.weight-feedback {
+  min-height: 1.4em;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--gold-light);
+}
+
+.weight-feedback.is-error {
+  color: #ffb4a2;
+  background: rgba(120, 20, 20, 0.35);
+  border: 1px solid #ffb4a2;
+  padding: 0.5rem 0.9rem;
+}
+
+.weight-results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.weight-result-card {
+  background: var(--bg-abyss);
+  border: 1px solid var(--gold-dark);
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 4px 4px 0 var(--shadow-thick);
+}
+
+.weight-result-planet {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--gold-light);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.weight-result-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.weight-result-gravity {
+  font-size: 0.85rem;
+  color: var(--text-silver);
+  margin-top: 0.25rem;
+}
+
+/* Planet Detail Modal Content */
+.modal-box h2 {
+  font-size: 1.9rem;
+  margin: 0.4rem 0 1rem;
+  padding-right: 2.5rem;
+}
+
+.modal-media {
+  margin-bottom: 1.2rem;
+}
+
+.modal-media img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border: 1px solid var(--gold-dark);
+}
+
+.modal-description {
+  font-size: 1.04rem;
+  color: var(--text-silver);
+  margin-bottom: 1.2rem;
+}
+
+/* Mobile Responsive Adjustments (<= 850px) */
+@media (max-width: 850px) {
+  .controls-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-group,
+  .sort-group {
+    max-width: none;
+    flex: 1 1 auto;
+  }
+
+  .inner-planets-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .weight-input-row .gold-btn {
+    width: 100%;
+  }
+
+  .weight-results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .weight-results-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   8. OUTER GAS AND ICE GIANTS PAGE (outer-planets.html)
+   Appended styles for the type filter bar, 2-column desktop / 1-column mobile
+   giant-planet grid, and inline Moons / Rings detail drawers.
+   ========================================================================== */
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 2.2rem;
+  padding: 1.3rem 1.5rem;
+  background: var(--panel-oxford);
+  border: 2px solid var(--gold-main);
+  box-shadow: 8px 8px 0 var(--shadow-thick);
+  text-align: center;
+}
+
+.filter-btn-group {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.filter-status {
+  font-size: 0.92rem;
+  color: var(--text-silver);
+  min-height: 1.3em;
+}
+
+.filter-status.is-error {
+  color: #ffb4a2;
+}
+
+/* 2 x 2 Outer Planet Grid on Desktop */
+.outer-planets-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 3rem;
+}
+
+.outer-planets-grid .status-message {
+  grid-column: 1 / -1;
+}
+
+/* Moons & Rings Button Row + Inline Info Panel */
+.topic-btn-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.topic-btn {
+  width: 100%;
+}
+
+.topic-panel {
+  width: 100%;
+  text-align: left;
+  background: var(--bg-abyss);
+  border: 1px solid var(--gold-main);
+  padding: 0.85rem 1rem;
+  box-shadow: 4px 4px 0 var(--shadow-thick);
+}
+
+.topic-panel-title {
+  font-size: 0.98rem;
+  color: var(--gold-light);
+  margin-bottom: 0.35rem;
+}
+
+.topic-panel-text {
+  font-size: 0.92rem;
+  color: var(--text-silver);
+  margin-bottom: 0;
+}
+
+.topic-panel-text.is-missing {
+  color: #ffb4a2;
+}
+
+/* Phone Layout: single column cards and stacked filter buttons */
+@media (max-width: 850px) {
+  .outer-planets-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-btn-group {
+    width: 100%;
+  }
+
+  .filter-btn-group .filter-btn {
+    flex: 1 1 120px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. COMPARE TWO GIANTS TOOL (outer-planets.html)
+   -------------------------------------------------------------------------- */
+.compare-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.compare-header h2 {
+  font-size: 1.9rem;
+  margin: 0.3rem 0 0.5rem;
+}
+
+.compare-header p {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.compare-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 680px;
+  margin: 0 auto 1.5rem;
+}
+
+.compare-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.compare-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-abyss);
+  border: 1px solid var(--gold-main);
+  box-shadow: 6px 6px 0 var(--shadow-thick);
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(188, 158, 112, 0.35);
+  text-align: left;
+  font-size: 0.98rem;
+}
+
+.compare-table thead th {
+  background: rgba(188, 158, 112, 0.16);
+  color: var(--gold-light);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+}
+
+.compare-table tbody th {
+  color: var(--gold-light);
+  font-weight: 700;
+  width: 34%;
+}
+
+.compare-warning {
+  color: #ffb4a2;
+  border-color: #ffb4a2;
+  background: rgba(120, 20, 20, 0.35);
+}
+
+@media (max-width: 850px) {
+  .compare-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 0.65rem 0.7rem;
+    font-size: 0.9rem;
+  }
+}

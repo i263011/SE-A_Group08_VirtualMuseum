@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outer Gas and Ice Giants | STELLARIUM</title>
+  <!-- Shared museum stylesheet followed by Wing I specific styles -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/solar-wing.css">
+</head>
+<body>
+  <!-- Shared Museum Header (copied from inner-planets.html) -->
+  <header>
+    <div class="subtitle">Est. 2026 • Digital Permanent Collection</div>
+<div class="brand-lockup">
+      <div class="logo-frame" id="logoContainer">
+        <img id="rawLogoImg" src="../images/logo.jpeg" alt="Stellarium Celestial Ring Logo">
+      </div>
+      <div class="brand">STELLARIUM</div>
+    </div>    <p class="tagline">A Gallery Dedicated to Stars</p>
+
+    <!-- Mobile hamburger toggle (shown below 850px via solar-wing.css) -->
+    <button
+      type="button"
+      class="nav-toggle outline-btn"
+      id="nav-toggle"
+      aria-expanded="false"
+      aria-controls="main-nav"
+    >
+      ☰ Menu
+    </button>
+
+    <nav id="main-nav" aria-label="Primary museum navigation">
+      <a href="../index.html">Lobby</a>
+      <a href="solar-system.html" class="active" aria-current="page">I. Solar System</a>
+      <a href="deep-space.html">II. Deep Space</a>
+      <a href="exploration.html">III. Exploration</a>
+      <a href="telescopes.html">IV. Observatories</a>
+      <a href="map.html">Floor Plan</a>
+      <a href="audio-tour.html">Audio Guide</a>
+      <a href="my-collection.html">Saved Art</a>
+    </nav>
+  </header>
+
+  <!-- Main Outer Gas and Ice Giants Exhibition Content -->
+  <main class="container">
+    <!-- 1. Title Box -->
+    <section class="page-header" aria-labelledby="page-title">
+      <div class="badge-tag">Wing I • Gallery 03</div>
+      <h1 id="page-title">Outer Gas and Ice Giants</h1>
+      <p>
+        Beyond the Asteroid Belt orbit four colossal worlds: the gas giants Jupiter and Saturn, and the ice giants Uranus and Neptune. Explore their deep cloud layers, ring systems, and diverse moons in this outer-system gallery.
+      </p>
+    </section>
+
+    <!-- 2. Planet Type Filter Buttons -->
+    <section class="filter-bar" aria-label="Filter outer planets by type">
+      <span class="control-label">Filter by Planet Type</span>
+      <div class="filter-btn-group" id="planet-filters" role="group" aria-label="Planet type filters">
+        <button
+          type="button"
+          class="outline-btn filter-btn active"
+          data-filter="all"
+          aria-pressed="true"
+        >
+          All
+        </button>
+        <button
+          type="button"
+          class="outline-btn filter-btn"
+          data-filter="gas-giant"
+          aria-pressed="false"
+        >
+          Gas giants
+        </button>
+        <button
+          type="button"
+          class="outline-btn filter-btn"
+          data-filter="ice-giant"
+          aria-pressed="false"
+        >
+          Ice giants
+        </button>
+      </div>
+      <p id="filter-status" class="filter-status" aria-live="polite"></p>
+    </section>
+
+    <!-- 3. Planet Cards Grid (built dynamically from js/outer-planets.js) -->
+    <section aria-labelledby="outer-grid-heading">
+      <h2 id="outer-grid-heading" class="section-heading">Giant Planet Exhibits</h2>
+      <div class="exhibit-grid outer-planets-grid" id="outer-planets-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- 4. Compare Two Giants Tool -->
+    <section class="panel-box compare-section" aria-labelledby="compare-heading">
+      <div class="compare-header">
+        <div class="badge-tag">Interactive Station</div>
+        <h2 id="compare-heading">Compare two giants</h2>
+        <p>
+          Pick two outer planets from the menus below to compare their type, gravity, cloud-top temperature, and number of moons side by side.
+        </p>
+      </div>
+
+      <div class="compare-controls">
+        <div class="compare-field">
+          <label for="compare-planet-a" class="control-label">Planet A</label>
+          <select id="compare-planet-a" class="museum-select">
+            <option value="">Choose a planet</option>
+          </select>
+        </div>
+
+        <div class="compare-field">
+          <label for="compare-planet-b" class="control-label">Planet B</label>
+          <select id="compare-planet-b" class="museum-select">
+            <option value="">Choose a planet</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Comparison message or side-by-side table filled by js/outer-planets.js -->
+      <div id="compare-output" class="compare-output" aria-live="polite"></div>
+    </section>
+
+    <!-- 5. Wing Navigation Buttons -->
+    <section class="wing-nav-section" aria-label="Continue exploring Wing I">
+      <a href="solar-system.html" class="gold-btn">Back to overview</a>
+      <a href="inner-planets.html" class="gold-btn">Explore inner planets</a>
+    </section>
+
+    <!-- Fallback message when JavaScript is turned off -->
+    <noscript>
+      <div class="panel-box status-message">
+        JavaScript is required to display the Outer Gas and Ice Giants exhibits, filters, moon and ring details, and saved collection controls.
+      </div>
+    </noscript>
+  </main>
+
+  <!-- Shared Museum Footer (copied from inner-planets.html) -->
+  <footer>
+    <h3>STELLARIUM • A GALLERY DEDICATED TO STARS</h3>
+    <div class="footer-links">
+      <a href="map.html">Museum Map</a>
+      <a href="quiz.html">Visitor Quiz</a>
+      <a href="my-collection.html">My Collection</a>
+      <a href="about.html">Curator Team</a>
+    </div>
+    <p>Open Access Educational Exhibition • Imagery courtesy of NASA &amp; Wikimedia Commons</p>
+  </footer>
+
+  <!-- Shared navigation toggle and page-specific exhibition script -->
+  <script src="../js/nav.js"></script>
+  <script src="../js/outer-planets.js"></script>
+</body>
+</html>
