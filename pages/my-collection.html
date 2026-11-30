@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Saved Collection | STELLARIUM</title>
+
+  <!-- Google Fonts: Playfair Display & Spectral (same as gift.html) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- Shared Museum Stylesheet & Dedicated My Collection Stylesheet -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/my-collection.css">
+</head>
+<body>
+  <!-- Shared Museum Header (matches pages/gift.html) -->
+  <header>
+    <div class="subtitle">Est. 2026 • Digital Permanent Collection</div>
+    <div class="brand-lockup">
+      <div class="logo-frame" id="logoContainer">
+        <img id="rawLogoImg" src="../images/logo.jpeg" alt="Stellarium Celestial Ring Logo">
+      </div>
+      <div class="brand">STELLARIUM</div>
+    </div>
+    <div class="tagline">A Gallery Dedicated to Stars</div>
+    <button
+      type="button"
+      class="nav-toggle"
+      id="navToggle"
+      aria-expanded="false"
+      aria-controls="primaryNav"
+      aria-label="Toggle navigation menu"
+    >
+      <span class="nav-toggle-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span class="nav-toggle-label">Menu</span>
+    </button>
+    <nav id="primaryNav" aria-label="Primary museum navigation">
+      <a href="../index.html">Lobby</a>
+      <a href="solar-system.html">I. Solar System</a>
+      <a href="deep-space.html">II. Deep Space</a>
+      <a href="exploration.html">III. Exploration</a>
+      <a href="telescopes.html">IV. Observatories</a>
+      <a href="map.html">Floor Plan</a>
+      <a href="gift.html">Gift</a>
+      <a href="my-collection.html" class="active" aria-current="page">Saved Art</a>
+      <a href="about.html">Curators</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- 1. Title Box with 2-sentence Intro -->
+    <section class="page-header" aria-labelledby="collection-title">
+      <div class="subtitle">Personal Gallery • Saved Exhibits</div>
+      <h1 id="collection-title">My Saved Collection</h1>
+      <p>
+        Review the celestial exhibits you saved with the heart button while touring STELLARIUM.
+        Manage your favorite worlds below and create a personalized Virtual Visitor Pass to print or download.
+      </p>
+    </section>
+
+    <!-- Error / Warning Banner (shown only if localStorage is missing or saved data is broken) -->
+    <div id="storage-alert" class="alert-banner" role="alert" hidden></div>
+
+    <!-- 2. Saved Count & Clear All Toolbar -->
+    <section class="collection-toolbar" aria-label="Collection summary and actions">
+      <div class="saved-count-wrap">
+        <span class="badge-tag">Collection Status</span>
+        <p id="saved-count-text" class="saved-count-text" aria-live="polite">0 exhibits saved</p>
+      </div>
+      <button type="button" id="clear-all-btn" class="outline-btn">Clear all</button>
+    </section>
+
+    <!-- 3. Saved Exhibit Cards Grid (built dynamically by js/my-collection.js) -->
+    <section aria-labelledby="saved-exhibits-heading">
+      <h2 id="saved-exhibits-heading" class="section-heading">Saved Exhibits</h2>
+      <div id="collection-grid" class="exhibit-grid collection-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- 4. Virtual Visitor Pass Section -->
+    <section class="panel-box pass-section" aria-labelledby="visitor-pass-heading">
+      <div class="pass-section-header">
+        <div class="subtitle">Souvenir Credential • Museum Keepsake</div>
+        <h2 id="visitor-pass-heading">Virtual Visitor Pass</h2>
+        <p>Enter your name (2 to 30 letters) to personalize your STELLARIUM visitor pass.</p>
+      </div>
+
+      <!-- Visitor Name Form -->
+      <form id="pass-form" class="pass-form" novalidate>
+        <div class="pass-input-group">
+          <label for="visitor-name-input" class="control-label">Visitor Name</label>
+          <div class="pass-input-row">
+            <input
+              type="text"
+              id="visitor-name-input"
+              class="pass-input"
+              name="visitorName"
+              placeholder="e.g., Clara Vance"
+              maxlength="60"
+              autocomplete="name"
+            >
+            <button type="submit" id="save-name-btn" class="gold-btn">Update Pass</button>
+          </div>
+          <p id="name-error" class="field-error" role="alert" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <!-- Printable / Previewable Visitor Pass Card -->
+      <article id="visitor-pass-card" class="visitor-pass-card" aria-label="Virtual Visitor Pass">
+        <div class="pass-card-inner">
+          <div class="pass-card-top">
+            <div>
+              <div class="pass-eyebrow">STELLARIUM • A GALLERY DEDICATED TO STARS</div>
+              <h3 class="pass-card-title">Virtual Visitor Pass</h3>
+            </div>
+            <div class="pass-seal" aria-hidden="true">✦</div>
+          </div>
+
+          <div class="pass-meta-grid">
+            <div class="pass-meta-item">
+              <span class="pass-meta-label">Visitor Name</span>
+              <strong id="pass-visitor-name" class="pass-meta-value">Guest Visitor</strong>
+            </div>
+            <div class="pass-meta-item">
+              <span class="pass-meta-label">Date Issued</span>
+              <strong id="pass-date" class="pass-meta-value">—</strong>
+            </div>
+            <div class="pass-meta-item">
+              <span class="pass-meta-label">Saved Exhibits</span>
+              <strong id="pass-saved-count" class="pass-meta-value">0 exhibits saved</strong>
+            </div>
+            <div class="pass-meta-item">
+              <span class="pass-meta-label">Pass Number</span>
+              <strong id="pass-number" class="pass-meta-value">STL-2026-0000</strong>
+            </div>
+          </div>
+
+          <div class="pass-card-footer">
+            <span>Admit One • Digital Permanent Collection</span>
+            <span>Wing I–IV Open Access Credential</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Print and Download Buttons -->
+      <div class="pass-actions">
+        <button type="button" id="print-pass-btn" class="gold-btn">Print pass</button>
+        <button type="button" id="download-pass-btn" class="outline-btn">Download pass</button>
+      </div>
+      <p id="pass-status" class="pass-status" aria-live="polite"></p>
+    </section>
+
+    <noscript>
+      <div class="panel-box status-message">
+        JavaScript is required to load your saved exhibits and build your Virtual Visitor Pass.
+      </div>
+    </noscript>
+  </main>
+
+  <!-- Shared Museum Footer (matches pages/gift.html) -->
+  <footer>
+    <h3 style="letter-spacing: 2px; font-size: 1.25rem;">STELLARIUM • A GALLERY DEDICATED TO STARS</h3>
+    <div class="footer-links">
+      <a href="map.html">Museum Map</a>
+      <a href="quiz.html">Visitor Quiz</a>
+      <a href="my-collection.html">My Collection</a>
+      <a href="about.html">Curator Team (6 Members)</a>
+    </div>
+    <p style="font-size: 0.88rem;">Open Access Educational Exhibition • Imagery courtesy of NASA &amp; Wikimedia Commons</p>
+  </footer>
+
+  <!-- Page-specific collection and mobile menu script -->
+  <script src="../js/my-collection.js"></script>
+</body>
+</html>
