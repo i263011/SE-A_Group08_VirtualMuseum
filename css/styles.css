@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 =======
 <<<<<<<< HEAD:css/styles.css
@@ -16,11 +17,12 @@
 =======
 >>>>>>>> main:css/style.css
 >>>>>>> Stashed changes
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
 :root {
   --bg-abyss: #010814;       /* Deep dark black with a hint of blue */
   --panel-oxford: #041E42;   /* Oxford Blue / Night Sky for panels */
   --text-silver: #C4C4C4;    /* Silver Plate text */
-  --text-bright: #E6ECF5;    /* High-contrast light silver for key labels */
   --gold-main: #BC9E70;      /* Golden Egg border */
   --gold-light: #F0CB90;     /* Golden Egg highlight */
   --gold-dark: #B39053;      /* Golden Egg deep */
@@ -39,13 +41,9 @@
 body {
   font-family: 'Spectral', Georgia, serif;
   background-color: var(--bg-abyss);
-  background-image: linear-gradient(rgba(1, 8, 20, 0.52), rgba(1, 8, 20, 0.65)), url('../images/background.png');
-  background-size: cover;
-  background-position: center center;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
   color: var(--text-silver);
   line-height: 1.65;
+<<<<<<< HEAD
 <<<<<<< Updated upstream
   min-height: 100vh;
   display: flex;
@@ -58,6 +56,8 @@ body {
   flex-direction: column;
 >>>>>>>> main:css/style.css
 >>>>>>> Stashed changes
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
   overflow-x: hidden;
 }
 
@@ -94,6 +94,7 @@ textarea:focus-visible,
   outline-offset: 3px;
 }
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 =======
 <<<<<<<< HEAD:css/styles.css
@@ -134,6 +135,9 @@ textarea:focus-visible,
 =======
 >>>>>>>> main:css/style.css
 >>>>>>> Stashed changes
+=======
+/* HEADER: Stacked Centered Museum Masthead */
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
 header {
   position: relative;
   z-index: 20;
@@ -152,9 +156,12 @@ header {
   color: var(--gold-main);
 }
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 =======
 <<<<<<<< HEAD:css/styles.css
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
 /* Logo + Title Lockup */
 >>>>>>> Stashed changes
 .brand-lockup {
@@ -167,6 +174,7 @@ header {
 =======
   gap: 1.1rem;
   margin: 0.4rem 0 0.25rem;
+<<<<<<< HEAD
 ========
 .brand-lockup {
   display: flex;
@@ -176,6 +184,8 @@ header {
   margin: 0.3rem 0 1.2rem;
 >>>>>>>> main:css/style.css
 >>>>>>> Stashed changes
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
 }
 
 .logo-frame {
@@ -187,6 +197,7 @@ header {
   flex-shrink: 0;
 }
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 .logo-frame canvas,
 .logo-frame svg,
@@ -195,6 +206,8 @@ header {
   height: 68px;
 =======
 <<<<<<<< HEAD:css/styles.css
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
 .logo-frame img,
 .logo-frame canvas {
   width: 100%;
@@ -216,6 +229,7 @@ header {
 =======
   font-size: 2.7rem;
   letter-spacing: 6px;
+<<<<<<< HEAD
 ========
 .logo-frame canvas,
 .logo-frame svg,
@@ -236,6 +250,8 @@ header {
   letter-spacing: 5px;
 >>>>>>>> main:css/style.css
 >>>>>>> Stashed changes
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
   margin: 0;
   font-weight: bold;
   text-shadow: 2px 2px 0 var(--bg-abyss);
@@ -250,6 +266,7 @@ header {
   margin-bottom: 1.1rem;
 }
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 .nav-bar-wrap {
   padding-top: 1rem;
@@ -258,6 +275,8 @@ header {
 
 =======
 <<<<<<<< HEAD:css/styles.css
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
 /* Hamburger Toggle (Hidden on Desktop, Shown < 850px) */
 >>>>>>> Stashed changes
 .nav-toggle {
@@ -318,6 +337,7 @@ header {
 
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(3) {
   transform: translateY(-5.5px) rotate(-45deg);
+<<<<<<< HEAD
 ========
 .nav-bar-wrap {
   padding-top: 1rem;
@@ -340,14 +360,17 @@ header {
   box-shadow: 3px 3px 0 var(--shadow-thick);
 >>>>>>>> main:css/style.css
 >>>>>>> Stashed changes
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
 }
 
 nav {
   display: flex;
   justify-content: center;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 1.8rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(240, 203, 144, 0.3);
   font-family: 'Spectral', serif;
   font-size: 0.95rem;
   font-weight: 600;
@@ -368,9 +391,12 @@ nav a.active {
   border-bottom-color: var(--gold-light);
 }
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 =======
 <<<<<<<< HEAD:css/styles.css
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
 /* LARGE INTERACTIVE GALAXY HERO STAGE */
 .galaxy-hero-stage {
   position: relative;
@@ -414,6 +440,7 @@ nav a.active {
 .hero-split {
   position: relative;
   z-index: 5;
+<<<<<<< HEAD
 ========
 >>>>>>> Stashed changes
 /* --------------------------------------------------------------------------
@@ -424,13 +451,16 @@ nav a.active {
 =======
 >>>>>>>> main:css/style.css
 >>>>>>> Stashed changes
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
   max-width: 1200px;
   width: 100%;
-  margin: 3rem auto;
+  margin: 3.5rem auto;
   padding: 0 5%;
   flex: 1;
 }
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 .page-header {
   background: rgba(4, 30, 66, 0.91);
@@ -441,6 +471,8 @@ nav a.active {
   text-align: center;
 =======
 <<<<<<<< HEAD:css/styles.css
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
 .hero-frame {
   border: 2px solid var(--gold-main);
   padding: 12px;
@@ -463,6 +495,7 @@ nav a.active {
   backdrop-filter: blur(6px);
   border: 2px solid var(--gold-main);
   padding: 2.5rem;
+<<<<<<< HEAD
 ========
 .page-header {
   background: rgba(4, 30, 66, 0.91);
@@ -473,6 +506,8 @@ nav a.active {
   text-align: center;
 >>>>>>>> main:css/style.css
 >>>>>>> Stashed changes
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
   box-shadow: 10px 10px 0 var(--shadow-thick);
 }
 
@@ -481,6 +516,7 @@ nav a.active {
   margin: 0.4rem 0 0.8rem;
 }
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 .page-header p {
   max-width: 780px;
@@ -490,12 +526,15 @@ nav a.active {
 
 =======
 <<<<<<<< HEAD:css/styles.css
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
 .hero-text p {
   color: var(--text-silver);
   margin-bottom: 2rem;
   font-size: 1.08rem;
 }
 
+<<<<<<< HEAD
 ========
 .page-header p {
   max-width: 780px;
@@ -520,9 +559,11 @@ nav a.active {
 =======
 >>>>>>>> main:css/style.css
 >>>>>>> Stashed changes
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
 .gold-btn {
   display: inline-block;
-  padding: 0.85rem 1.8rem;
+  padding: 0.85rem 2rem;
   border: 2px solid var(--gold-light);
   background: var(--gold-main);
   color: var(--bg-abyss);
@@ -542,12 +583,15 @@ nav a.active {
   box-shadow: 6px 6px 0 var(--shadow-thick);
 }
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 .outline-btn {
   display: inline-block;
   padding: 0.65rem 1.3rem;
 =======
 <<<<<<<< HEAD:css/styles.css
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
 /* VIEWSPACE-INSPIRED MULTI-WAVELENGTH SLIDER SECTION */
 .wavelength-section {
   position: relative;
@@ -673,6 +717,7 @@ nav a.active {
   color: var(--text-silver);
   border: 1px solid var(--gold-main);
   padding: 0.55rem 1.2rem;
+<<<<<<< HEAD
 ========
 .outline-btn {
   display: inline-block;
@@ -682,6 +727,8 @@ nav a.active {
   color: var(--gold-light);
 >>>>>>>> main:css/style.css
 >>>>>>> Stashed changes
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
   font-family: 'Playfair Display', serif;
   font-size: 0.9rem;
   cursor: pointer;
@@ -689,6 +736,7 @@ nav a.active {
   box-shadow: 4px 4px 0 var(--shadow-thick);
 }
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 .outline-btn:hover,
 .outline-btn.active {
@@ -700,14 +748,20 @@ nav a.active {
 .outline-btn.active {
 >>>>>>>> main:css/style.css
 >>>>>>> Stashed changes
+=======
+.spec-btn.active, .spec-btn:hover {
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
   background: var(--gold-main);
   color: var(--bg-abyss);
   font-weight: 700;
 }
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 =======
 <<<<<<<< HEAD:css/styles.css
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
 .spectrum-caption {
   text-align: center;
   max-width: 780px;
@@ -720,6 +774,7 @@ nav a.active {
 
 /* GALLERY ROOMS */
 .rooms {
+<<<<<<< HEAD
 ========
 >>>>>>> Stashed changes
 /* --------------------------------------------------------------------------
@@ -828,6 +883,8 @@ nav a.active {
   padding: 2rem;
   box-shadow: 12px 12px 0 var(--shadow-thick);
 >>>>>>>> main:css/style.css
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
   position: relative;
   z-index: 5;
   max-width: 1200px;
@@ -908,12 +965,15 @@ nav a.active {
   font-size: 0.9rem;
 }
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 .stat-list li {
   padding: 0.25rem 0;
   border-bottom: 1px solid rgba(188, 158, 112, 0.2);
 =======
 <<<<<<<< HEAD:css/styles.css
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
 .room-card a:hover {
   color: #ffffff;
   border-bottom-color: #ffffff;
@@ -956,16 +1016,6 @@ nav a.active {
   box-shadow: 12px 12px 0 var(--shadow-thick);
 =======
 /* FOOTER: Minimalist Centered Museum Plaque */
-========
-.modal-close:hover {
-  background: var(--gold-main);
-  color: var(--bg-abyss);
-}
-
-/* --------------------------------------------------------------------------
-   7. SHARED FOOTER PLAQUE
-   -------------------------------------------------------------------------- */
->>>>>>>> main:css/style.css
 footer {
 >>>>>>> Stashed changes
   position: relative;
@@ -1018,6 +1068,7 @@ footer {
   text-underline-offset: 4px;
 }
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 .ai-disclosure {
   margin-top: 0.5rem;
@@ -1033,6 +1084,8 @@ footer {
 =======
 <<<<<<<< HEAD:css/styles.css
 >>>>>>> Stashed changes
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
 @media (max-width: 850px) {
   body {
     background-attachment: scroll;
@@ -1050,6 +1103,7 @@ footer {
 =======
   nav.is-open {
     display: flex;
+<<<<<<< HEAD
 ========
 .ai-disclosure {
   margin-top: 0.5rem;
@@ -1096,6 +1150,8 @@ footer {
     height: 320px;
 >>>>>>>> main:css/style.css
 >>>>>>> Stashed changes
+=======
+>>>>>>> parent of 5116450 (Merge pull request #12 from i263011/i266528)
   }
 
   .page-header {
