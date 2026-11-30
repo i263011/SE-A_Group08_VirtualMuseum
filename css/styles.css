@@ -1,25 +1,45 @@
+/* ==========================================================================
+   THE CELESTIAL GALLERY — SHARED MUSEUM STYLESHEET (css/style.css)
+   Palette: Deep Abyss (#010814), Oxford Blue (#041E42), Silver Plate (#C4C4C4),
+            Golden Egg (#BC9E70 / #F0CB90 / #B39053), Thick Shadow (#233658)
+   Typography: Times New Roman (Titles), Playfair Display (Subheadings), Spectral (Body)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap');
+
 :root {
   --bg-abyss: #010814;       /* Deep dark black with a hint of blue */
   --panel-oxford: #041E42;   /* Oxford Blue / Night Sky for panels */
   --text-silver: #C4C4C4;    /* Silver Plate text */
+  --text-bright: #E6ECF5;    /* High-contrast light silver for key labels */
   --gold-main: #BC9E70;      /* Golden Egg border */
   --gold-light: #F0CB90;     /* Golden Egg highlight */
   --gold-dark: #B39053;      /* Golden Egg deep */
   --shadow-thick: #233658;   /* Thick architectural shadow */
 }
 
+/* --------------------------------------------------------------------------
+   1. RESET & BASE TYPOGRAPHY
+   -------------------------------------------------------------------------- */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* Default Body Text: Spectral */
 body {
   font-family: 'Spectral', Georgia, serif;
   background-color: var(--bg-abyss);
+  background-image: linear-gradient(rgba(1, 8, 20, 0.52), rgba(1, 8, 20, 0.65)), url('../images/background.png');
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   color: var(--text-silver);
   line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   overflow-x: hidden;
 }
 
@@ -30,7 +50,7 @@ h1, .brand {
 }
 
 /* Subheadings: Playfair Display */
-h2, h3, h4, .subtitle, .room-num {
+h2, h3, h4, .subtitle, .room-num, .badge-tag {
   font-family: 'Playfair Display', Georgia, serif;
   color: var(--gold-light);
 }
@@ -40,17 +60,41 @@ a {
   text-decoration: none;
 }
 
-/* Visible Keyboard Focus States */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Accessible Focus States */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--gold-light);
+  outline: 3px solid var(--gold-light);
   outline-offset: 3px;
-  box-shadow: 0 0 0 4px var(--bg-abyss);
 }
 
-/* HEADER: Stacked Centered Museum Masthead */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--gold-light);
+  color: var(--bg-abyss);
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   2. SHARED HEADER, PURE-CSS LOGO LOCKUP & NAVIGATION MASTHEAD
+   -------------------------------------------------------------------------- */
 header {
   position: relative;
   z-index: 20;
@@ -69,13 +113,12 @@ header {
   color: var(--gold-main);
 }
 
-/* Logo + Title Lockup */
 .brand-lockup {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.1rem;
-  margin: 0.4rem 0 0.25rem;
+  gap: 0.9rem;
+  margin: 0.3rem 0 1.2rem;
 }
 
 .logo-frame {
@@ -87,23 +130,23 @@ header {
   flex-shrink: 0;
 }
 
-.logo-frame img,
-.logo-frame canvas {
-  width: 100%;
-  height: 100%;
+.logo-frame canvas,
+.logo-frame svg,
+#rawLogoImg {
+  width: 68px;
+  height: 68px;
   object-fit: contain;
   display: block;
-  transition: transform 0.6s ease;
 }
 
-.brand-lockup:hover .logo-frame img,
-.brand-lockup:hover .logo-frame canvas {
-  transform: rotate(15deg) scale(1.06);
+#rawLogoImg {
+  filter: invert(1) sepia(0.55) saturate(2.1) hue-rotate(355deg) brightness(1.08);
+  mix-blend-mode: screen;
 }
 
 .brand {
-  font-size: 2.7rem;
-  letter-spacing: 6px;
+  font-size: 2.6rem;
+  letter-spacing: 5px;
   margin: 0;
   font-weight: bold;
   text-shadow: 2px 2px 0 var(--bg-abyss);
@@ -118,75 +161,33 @@ header {
   margin-bottom: 1.1rem;
 }
 
-/* Hamburger Toggle (Hidden on Desktop, Shown < 850px) */
+.nav-bar-wrap {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(240, 203, 144, 0.3);
+}
+
 .nav-toggle {
   display: none;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  margin: 0.35rem auto 0;
-  padding: 0.55rem 1.25rem;
-  background-color: var(--bg-abyss);
+  margin: 0 auto;
+  background: var(--bg-abyss);
   color: var(--gold-light);
-  border: 2px solid var(--gold-main);
-  box-shadow: 4px 4px 0 var(--shadow-thick);
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 0.9rem;
-  font-weight: 700;
+  border: 1px solid var(--gold-main);
+  padding: 0.55rem 1.2rem;
+  font-family: 'Spectral', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.nav-toggle:hover,
-.nav-toggle[aria-expanded="true"] {
-  background-color: var(--gold-main);
-  color: var(--bg-abyss);
-  border-color: var(--gold-light);
-}
-
-.nav-toggle:focus-visible {
-  outline: 2px solid var(--gold-light);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 4px var(--bg-abyss), 4px 4px 0 var(--shadow-thick);
-}
-
-.nav-toggle-bars {
-  display: inline-flex;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 18px;
-  height: 13px;
-}
-
-.nav-toggle-bars span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  background-color: currentColor;
-  transition: transform 0.22s ease, opacity 0.22s ease;
-}
-
-.nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(1) {
-  transform: translateY(5.5px) rotate(45deg);
-}
-
-.nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(2) {
-  opacity: 0;
-}
-
-.nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(3) {
-  transform: translateY(-5.5px) rotate(-45deg);
+  box-shadow: 3px 3px 0 var(--shadow-thick);
 }
 
 nav {
   display: flex;
   justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 1.8rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(240, 203, 144, 0.3);
+  gap: 1.5rem;
   font-family: 'Spectral', serif;
   font-size: 0.95rem;
   font-weight: 600;
@@ -202,105 +203,58 @@ nav a {
 }
 
 nav a:hover,
-nav a.active,
-nav a:focus-visible {
+nav a.active {
   color: var(--gold-light);
   border-bottom-color: var(--gold-light);
 }
 
-/* LARGE INTERACTIVE GALAXY HERO STAGE */
-.galaxy-hero-stage {
-  position: relative;
-  width: 100%;
-  min-height: 700px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-bottom: 2px solid var(--gold-main);
-  overflow: hidden;
-  background: radial-gradient(circle at 50% 48%, #071936 0%, var(--bg-abyss) 72%);
-}
-
-#galaxy-webgl-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 1;
-  pointer-events: none;
-  display: block;
-}
-
-.galaxy-hud-badge {
-  position: absolute;
-  bottom: 18px;
-  right: 5%;
-  z-index: 6;
-  background: rgba(4, 30, 66, 0.85);
-  border: 1px solid var(--gold-main);
-  padding: 0.4rem 0.95rem;
-  font-size: 0.82rem;
-  letter-spacing: 1px;
-  color: var(--gold-light);
-  font-family: 'Playfair Display', serif;
-  pointer-events: none;
-}
-
-/* SPLIT FEATURE HERO OVERLAYING THE SPIRAL GALAXY */
-.hero-split {
-  position: relative;
-  z-index: 5;
+/* --------------------------------------------------------------------------
+   3. REUSABLE PAGE CONTAINERS & PANELS
+   -------------------------------------------------------------------------- */
+.container {
   max-width: 1200px;
   width: 100%;
-  margin: 3.5rem auto;
+  margin: 3rem auto;
   padding: 0 5%;
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 3rem;
-  align-items: center;
+  flex: 1;
 }
 
-.hero-frame {
-  border: 2px solid var(--gold-main);
-  padding: 12px;
-  background: rgba(4, 30, 66, 0.88);
-  backdrop-filter: blur(6px);
-  box-shadow: 10px 10px 0 var(--shadow-thick);
-}
-
-.hero-frame img {
-  width: 100%;
-  display: block;
-  height: 360px;
-  object-fit: cover;
-  border: 1px solid var(--gold-dark);
-}
-
-/* Text panels in Oxford Blue (#041E42) with Golden Egg border & Thick #233658 Shadow */
-.hero-text {
-  background: rgba(4, 30, 66, 0.88);
-  backdrop-filter: blur(6px);
+.page-header {
+  background: rgba(4, 30, 66, 0.91);
+  backdrop-filter: blur(4px);
   border: 2px solid var(--gold-main);
   padding: 2.5rem;
+  margin-bottom: 2.5rem;
+  text-align: center;
   box-shadow: 10px 10px 0 var(--shadow-thick);
 }
 
-.hero-text h1 {
-  font-size: 2.65rem;
-  line-height: 1.15;
-  margin: 0.6rem 0 1.2rem;
+.page-header h1 {
+  font-size: 2.6rem;
+  margin: 0.4rem 0 0.8rem;
 }
 
-.hero-text p {
-  color: var(--text-silver);
-  margin-bottom: 2rem;
-  font-size: 1.08rem;
+.page-header p {
+  max-width: 780px;
+  margin: 0 auto;
+  font-size: 1.06rem;
 }
 
+.panel-box {
+  background: rgba(4, 30, 66, 0.91);
+  backdrop-filter: blur(4px);
+  border: 2px solid var(--gold-main);
+  padding: 2.2rem;
+  box-shadow: 10px 10px 0 var(--shadow-thick);
+  margin-bottom: 2.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. BUTTONS & INTERACTIVE LINKS
+   -------------------------------------------------------------------------- */
 .gold-btn {
   display: inline-block;
-  padding: 0.85rem 2rem;
+  padding: 0.85rem 1.8rem;
   border: 2px solid var(--gold-light);
   background: var(--gold-main);
   color: var(--bg-abyss);
@@ -309,9 +263,9 @@ nav a:focus-visible {
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
+  cursor: pointer;
   transition: 0.25s;
   box-shadow: 4px 4px 0 var(--shadow-thick);
-  cursor: pointer;
 }
 
 .gold-btn:hover {
@@ -320,164 +274,12 @@ nav a:focus-visible {
   box-shadow: 6px 6px 0 var(--shadow-thick);
 }
 
-/* VIEWSPACE-INSPIRED MULTI-WAVELENGTH SLIDER SECTION */
-.wavelength-section {
-  position: relative;
-  z-index: 5;
-  max-width: 1200px;
-  margin: 4.5rem auto;
-  padding: 0 5%;
-}
-
-.wavelength-panel {
-  background: rgba(4, 30, 66, 0.94);
-  border: 2px solid var(--gold-main);
-  padding: 2.5rem;
-  box-shadow: 12px 12px 0 var(--shadow-thick);
-}
-
-.wavelength-header {
-  text-align: center;
-  max-width: 760px;
-  margin: 0 auto 2rem;
-}
-
-.wavelength-header h2 {
-  font-size: 2.2rem;
-  margin: 0.3rem 0 0.7rem;
-}
-
-.spectrum-viewer {
-  position: relative;
-  width: 100%;
-  height: 480px;
-  border: 2px solid var(--gold-light);
-  overflow: hidden;
-  user-select: none;
-  -webkit-user-select: none;
-  background: var(--bg-abyss);
-  cursor: ew-resize;
-  touch-action: pan-y;
-}
-
-.spectrum-layer {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  will-change: clip-path;
-}
-
-.spectrum-layer img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  pointer-events: none;
-}
-
-/* Andromeda Galaxy Spectrum Treatments */
-.img-visible {
-  filter: contrast(1.06) saturate(1.1) brightness(1.02);
-}
-
-.img-xray {
-  filter: hue-rotate(190deg) saturate(2.5) contrast(1.38) brightness(1.08);
-}
-
-.img-multi {
-  filter: hue-rotate(315deg) saturate(2.05) contrast(1.3) brightness(1.08);
-}
-
-/* Spectrum Zone Labels inside the viewer */
-.zone-badge {
-  position: absolute;
-  top: 14px;
-  padding: 0.35rem 0.85rem;
-  background: rgba(1, 8, 20, 0.88);
+.outline-btn {
+  display: inline-block;
+  padding: 0.65rem 1.3rem;
   border: 1px solid var(--gold-main);
-  color: var(--gold-light);
-  font-family: 'Playfair Display', serif;
-  font-size: 0.82rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.badge-left { left: 14px; }
-.badge-center { left: 50%; transform: translateX(-50%); }
-.badge-right { right: 14px; }
-
-/* Draggable Golden Divider Handle */
-.slider-divider {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 3px;
-  background: var(--gold-light);
-  box-shadow: 0 0 14px rgba(0, 0, 0, 0.9);
-  z-index: 10;
-  pointer-events: none;
-  will-change: left;
-}
-
-.slider-knob {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
   background: var(--bg-abyss);
-  border: 3px solid var(--gold-light);
   color: var(--gold-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-  font-size: 1.15rem;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.spectrum-viewer:hover .slider-knob,
-.spectrum-viewer.dragging .slider-knob {
-  transform: translate(-50%, -50%) scale(1.1);
-  background: var(--panel-oxford);
-}
-
-/* Controls & Live Wavelength Description */
-.spectrum-controls {
-  margin-top: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.2rem;
-}
-
-.range-track {
-  width: 100%;
-  max-width: 650px;
-  accent-color: var(--gold-light);
-  cursor: pointer;
-  height: 6px;
-}
-
-.spectrum-tabs {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.spec-btn {
-  background: var(--bg-abyss);
-  color: var(--text-silver);
-  border: 1px solid var(--gold-main);
-  padding: 0.55rem 1.2rem;
   font-family: 'Playfair Display', serif;
   font-size: 0.9rem;
   cursor: pointer;
@@ -485,124 +287,145 @@ nav a:focus-visible {
   box-shadow: 4px 4px 0 var(--shadow-thick);
 }
 
-.spec-btn.active, .spec-btn:hover {
+.outline-btn:hover,
+.outline-btn.active {
   background: var(--gold-main);
   color: var(--bg-abyss);
   font-weight: 700;
 }
 
-.spectrum-caption {
-  text-align: center;
-  max-width: 780px;
-  background: var(--bg-abyss);
-  border: 1px solid var(--gold-dark);
-  padding: 1rem 1.5rem;
-  font-size: 0.98rem;
-  color: var(--text-silver);
-}
-
-/* GALLERY ROOMS */
-.rooms {
-  position: relative;
-  z-index: 5;
-  max-width: 1200px;
-  margin: 4.5rem auto;
-  padding: 0 5%;
-}
-
-.rooms-header {
-  text-align: center;
-  margin-bottom: 2.5rem;
-}
-
-.rooms-header h2 {
-  font-size: 2.1rem;
-  margin-top: 0.3rem;
-}
-
-.room-list {
+/* --------------------------------------------------------------------------
+   5. EXHIBIT CARDS & STAT LISTS
+   -------------------------------------------------------------------------- */
+.exhibit-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
   gap: 2rem;
 }
 
-.room-card {
-  background: rgba(4, 30, 66, 0.94);
+.exhibit-card {
+  background: var(--panel-oxford);
   border: 2px solid var(--gold-main);
-  padding: 2rem 1.5rem;
+  padding: 1.8rem 1.5rem;
   text-align: center;
   box-shadow: 8px 8px 0 var(--shadow-thick);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-.room-card:hover {
+.exhibit-card:hover {
   transform: translate(-4px, -4px);
   border-color: var(--gold-light);
   box-shadow: 12px 12px 0 var(--shadow-thick);
 }
 
-.room-num {
+.exhibit-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border: 1px solid var(--gold-dark);
+  margin-bottom: 1.2rem;
+}
+
+.room-num,
+.badge-tag {
   font-size: 0.85rem;
   letter-spacing: 2px;
   font-weight: 700;
   color: var(--gold-main);
+  text-transform: uppercase;
 }
 
-.room-card h3 {
-  font-size: 1.45rem;
-  margin: 0.7rem 0;
+.exhibit-card h3 {
+  font-size: 1.4rem;
+  margin: 0.6rem 0;
 }
 
-.room-card p {
+.exhibit-card p {
   color: var(--text-silver);
   font-size: 0.98rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.2rem;
 }
 
-.room-card a {
-  color: var(--gold-light);
-  font-weight: 600;
+.stat-list {
+  list-style: none;
+  text-align: left;
+  background: var(--bg-abyss);
+  border: 1px solid var(--gold-dark);
+  padding: 0.8rem 1rem;
+  margin-bottom: 1.3rem;
   font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  border-bottom: 2px solid var(--gold-main);
-  padding-bottom: 3px;
-  transition: 0.2s;
 }
 
-.room-card a:hover {
-  color: #ffffff;
-  border-bottom-color: #ffffff;
+.stat-list li {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid rgba(188, 158, 112, 0.2);
 }
 
-/* SHARED EMPTY-STATE PLAQUE (Dynamic Grids / Filters) */
-.empty-state {
-  grid-column: 1 / -1;
-  background: rgba(4, 30, 66, 0.94);
-  border: 2px solid var(--gold-main);
-  padding: 2.5rem 1.8rem;
-  text-align: center;
-  box-shadow: 8px 8px 0 var(--shadow-thick);
+.stat-list li:last-child {
+  border-bottom: none;
 }
 
-.empty-state h3 {
-  font-size: 1.45rem;
-  margin: 0.45rem 0 0.7rem;
+.stat-list strong {
+  color: var(--gold-light);
 }
 
-.empty-state p {
-  color: var(--text-silver);
-  max-width: 560px;
-  margin: 0 auto 1.35rem;
+/* --------------------------------------------------------------------------
+   6. EXHIBIT DETAIL MODAL POPUP
+   -------------------------------------------------------------------------- */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(1, 8, 20, 0.88);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
 }
 
-/* FOOTER: Minimalist Centered Museum Plaque */
-footer {
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-box {
+  background: var(--panel-oxford);
+  border: 2px solid var(--gold-light);
+  max-width: 760px;
+  width: 100%;
+  padding: 2rem;
+  box-shadow: 12px 12px 0 var(--shadow-thick);
   position: relative;
-  z-index: 5;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.2rem;
+  background: var(--bg-abyss);
+  border: 1px solid var(--gold-main);
+  color: var(--gold-light);
+  font-size: 1.1rem;
+  padding: 0.25rem 0.7rem;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background: var(--gold-main);
+  color: var(--bg-abyss);
+}
+
+/* --------------------------------------------------------------------------
+   7. SHARED FOOTER PLAQUE
+   -------------------------------------------------------------------------- */
+footer {
   text-align: center;
   padding: 3rem 5%;
-  margin-top: 4rem;
+  margin-top: auto;
   border-top: 2px solid var(--gold-main);
   background: var(--panel-oxford);
   color: var(--text-silver);
@@ -624,43 +447,48 @@ footer {
   text-underline-offset: 4px;
 }
 
+.ai-disclosure {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--text-silver);
+  opacity: 0.75;
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   8. RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
 @media (max-width: 850px) {
-  .nav-toggle {
-    display: inline-flex;
+  body {
+    background-attachment: scroll;
   }
 
-  nav {
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    margin-top: 1rem;
-    padding-top: 0.4rem;
+  .brand {
+    font-size: 2rem;
+    letter-spacing: 3px;
   }
 
-  nav.is-open {
-    display: flex;
+  .logo-frame {
+    width: 50px;
+    height: 50px;
   }
 
-  nav a {
-    padding: 0.7rem 0.75rem;
-    border-bottom: 1px solid rgba(240, 203, 144, 0.22);
+  .page-header {
+    padding: 1.6rem 1.2rem;
   }
 
-  nav a:last-child {
-    border-bottom: none;
+  .page-header h1 {
+    font-size: 2rem;
   }
-
-  nav a:hover,
-  nav a.active,
-  nav a:focus-visible {
-    background-color: rgba(1, 8, 20, 0.65);
-    border-bottom-color: var(--gold-light);
+  .logo-frame,
+  .logo-frame canvas,
+  .logo-frame svg,
+  #rawLogoImg {
+    width: 50px;
+    height: 50px;
   }
-
-  .hero-split { grid-template-columns: 1fr; }
-  .brand { font-size: 2rem; letter-spacing: 3px; }
-  .logo-frame { width: 50px; height: 50px; }
-  .spectrum-viewer { height: 320px; }
-  .galaxy-hero-stage { min-height: auto; }
+  
+.spectrum-viewer {
+    height: 320px;
+  }
 }
