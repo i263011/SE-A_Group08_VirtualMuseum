@@ -531,3 +531,8 @@ p {
     scroll-behavior: auto !important;
   }
 }
+header nav {
+    border-top: 1px solid rgba(240, 203, 144, 0.3);
+    padding-top: 10px; 
+    margin-top: 8px;
+}
