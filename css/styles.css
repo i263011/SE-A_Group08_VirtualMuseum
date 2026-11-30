@@ -1,3 +1,8 @@
+<<<<<<< Updated upstream
+=======
+<<<<<<<< HEAD:css/styles.css
+========
+>>>>>>> Stashed changes
 /* ==========================================================================
    THE CELESTIAL GALLERY — SHARED MUSEUM STYLESHEET (css/style.css)
    Palette: Deep Abyss (#010814), Oxford Blue (#041E42), Silver Plate (#C4C4C4),
@@ -7,6 +12,10 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap');
 
+<<<<<<< Updated upstream
+=======
+>>>>>>>> main:css/style.css
+>>>>>>> Stashed changes
 :root {
   --bg-abyss: #010814;       /* Deep dark black with a hint of blue */
   --panel-oxford: #041E42;   /* Oxford Blue / Night Sky for panels */
@@ -37,9 +46,18 @@ body {
   background-repeat: no-repeat;
   color: var(--text-silver);
   line-height: 1.65;
+<<<<<<< Updated upstream
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+=======
+<<<<<<<< HEAD:css/styles.css
+========
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+>>>>>>>> main:css/style.css
+>>>>>>> Stashed changes
   overflow-x: hidden;
 }
 
@@ -76,6 +94,23 @@ textarea:focus-visible,
   outline-offset: 3px;
 }
 
+<<<<<<< Updated upstream
+=======
+<<<<<<<< HEAD:css/styles.css
+/* HEADER: Stacked Centered Museum Masthead */
+========
+/* Accessible Focus States */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+>>>>>>> Stashed changes
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -95,6 +130,10 @@ textarea:focus-visible,
 /* --------------------------------------------------------------------------
    2. SHARED HEADER, PURE-CSS LOGO LOCKUP & NAVIGATION MASTHEAD
    -------------------------------------------------------------------------- */
+<<<<<<< Updated upstream
+=======
+>>>>>>>> main:css/style.css
+>>>>>>> Stashed changes
 header {
   position: relative;
   z-index: 20;
@@ -113,12 +152,30 @@ header {
   color: var(--gold-main);
 }
 
+<<<<<<< Updated upstream
+=======
+<<<<<<<< HEAD:css/styles.css
+/* Logo + Title Lockup */
+>>>>>>> Stashed changes
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+<<<<<<< Updated upstream
+  gap: 0.9rem;
+  margin: 0.3rem 0 1.2rem;
+=======
+  gap: 1.1rem;
+  margin: 0.4rem 0 0.25rem;
+========
 .brand-lockup {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.9rem;
   margin: 0.3rem 0 1.2rem;
+>>>>>>>> main:css/style.css
+>>>>>>> Stashed changes
 }
 
 .logo-frame {
@@ -130,6 +187,36 @@ header {
   flex-shrink: 0;
 }
 
+<<<<<<< Updated upstream
+.logo-frame canvas,
+.logo-frame svg,
+#rawLogoImg {
+  width: 68px;
+  height: 68px;
+=======
+<<<<<<<< HEAD:css/styles.css
+.logo-frame img,
+.logo-frame canvas {
+  width: 100%;
+  height: 100%;
+>>>>>>> Stashed changes
+  object-fit: contain;
+  display: block;
+}
+
+#rawLogoImg {
+  filter: invert(1) sepia(0.55) saturate(2.1) hue-rotate(355deg) brightness(1.08);
+  mix-blend-mode: screen;
+}
+
+.brand {
+<<<<<<< Updated upstream
+  font-size: 2.6rem;
+  letter-spacing: 5px;
+=======
+  font-size: 2.7rem;
+  letter-spacing: 6px;
+========
 .logo-frame canvas,
 .logo-frame svg,
 #rawLogoImg {
@@ -147,6 +234,8 @@ header {
 .brand {
   font-size: 2.6rem;
   letter-spacing: 5px;
+>>>>>>>> main:css/style.css
+>>>>>>> Stashed changes
   margin: 0;
   font-weight: bold;
   text-shadow: 2px 2px 0 var(--bg-abyss);
@@ -161,6 +250,75 @@ header {
   margin-bottom: 1.1rem;
 }
 
+<<<<<<< Updated upstream
+.nav-bar-wrap {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(240, 203, 144, 0.3);
+}
+
+=======
+<<<<<<<< HEAD:css/styles.css
+/* Hamburger Toggle (Hidden on Desktop, Shown < 850px) */
+>>>>>>> Stashed changes
+.nav-toggle {
+  display: none;
+  margin: 0 auto;
+  background: var(--bg-abyss);
+  color: var(--gold-light);
+  border: 1px solid var(--gold-main);
+  padding: 0.55rem 1.2rem;
+  font-family: 'Spectral', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+<<<<<<< Updated upstream
+  box-shadow: 3px 3px 0 var(--shadow-thick);
+=======
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-toggle:hover,
+.nav-toggle[aria-expanded="true"] {
+  background-color: var(--gold-main);
+  color: var(--bg-abyss);
+  border-color: var(--gold-light);
+}
+
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px var(--bg-abyss), 4px 4px 0 var(--shadow-thick);
+}
+
+.nav-toggle-bars {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 18px;
+  height: 13px;
+}
+
+.nav-toggle-bars span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: currentColor;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(1) {
+  transform: translateY(5.5px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(3) {
+  transform: translateY(-5.5px) rotate(-45deg);
+========
 .nav-bar-wrap {
   padding-top: 1rem;
   border-top: 1px solid rgba(240, 203, 144, 0.3);
@@ -180,6 +338,8 @@ header {
   text-transform: uppercase;
   cursor: pointer;
   box-shadow: 3px 3px 0 var(--shadow-thick);
+>>>>>>>> main:css/style.css
+>>>>>>> Stashed changes
 }
 
 nav {
@@ -208,10 +368,62 @@ nav a.active {
   border-bottom-color: var(--gold-light);
 }
 
+<<<<<<< Updated upstream
+=======
+<<<<<<<< HEAD:css/styles.css
+/* LARGE INTERACTIVE GALAXY HERO STAGE */
+.galaxy-hero-stage {
+  position: relative;
+  width: 100%;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 2px solid var(--gold-main);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 48%, #071936 0%, var(--bg-abyss) 72%);
+}
+
+#galaxy-webgl-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+}
+
+.galaxy-hud-badge {
+  position: absolute;
+  bottom: 18px;
+  right: 5%;
+  z-index: 6;
+  background: rgba(4, 30, 66, 0.85);
+  border: 1px solid var(--gold-main);
+  padding: 0.4rem 0.95rem;
+  font-size: 0.82rem;
+  letter-spacing: 1px;
+  color: var(--gold-light);
+  font-family: 'Playfair Display', serif;
+  pointer-events: none;
+}
+
+/* SPLIT FEATURE HERO OVERLAYING THE SPIRAL GALAXY */
+.hero-split {
+  position: relative;
+  z-index: 5;
+========
+>>>>>>> Stashed changes
 /* --------------------------------------------------------------------------
    3. REUSABLE PAGE CONTAINERS & PANELS
    -------------------------------------------------------------------------- */
 .container {
+<<<<<<< Updated upstream
+=======
+>>>>>>>> main:css/style.css
+>>>>>>> Stashed changes
   max-width: 1200px;
   width: 100%;
   margin: 3rem auto;
@@ -219,6 +431,7 @@ nav a.active {
   flex: 1;
 }
 
+<<<<<<< Updated upstream
 .page-header {
   background: rgba(4, 30, 66, 0.91);
   backdrop-filter: blur(4px);
@@ -226,6 +439,40 @@ nav a.active {
   padding: 2.5rem;
   margin-bottom: 2.5rem;
   text-align: center;
+=======
+<<<<<<<< HEAD:css/styles.css
+.hero-frame {
+  border: 2px solid var(--gold-main);
+  padding: 12px;
+  background: rgba(4, 30, 66, 0.88);
+  backdrop-filter: blur(6px);
+  box-shadow: 10px 10px 0 var(--shadow-thick);
+}
+
+.hero-frame img {
+  width: 100%;
+  display: block;
+  height: 360px;
+  object-fit: cover;
+  border: 1px solid var(--gold-dark);
+}
+
+/* Text panels in Oxford Blue (#041E42) with Golden Egg border & Thick #233658 Shadow */
+.hero-text {
+  background: rgba(4, 30, 66, 0.88);
+  backdrop-filter: blur(6px);
+  border: 2px solid var(--gold-main);
+  padding: 2.5rem;
+========
+.page-header {
+  background: rgba(4, 30, 66, 0.91);
+  backdrop-filter: blur(4px);
+  border: 2px solid var(--gold-main);
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+  text-align: center;
+>>>>>>>> main:css/style.css
+>>>>>>> Stashed changes
   box-shadow: 10px 10px 0 var(--shadow-thick);
 }
 
@@ -234,12 +481,29 @@ nav a.active {
   margin: 0.4rem 0 0.8rem;
 }
 
+<<<<<<< Updated upstream
 .page-header p {
   max-width: 780px;
   margin: 0 auto;
   font-size: 1.06rem;
 }
 
+=======
+<<<<<<<< HEAD:css/styles.css
+.hero-text p {
+  color: var(--text-silver);
+  margin-bottom: 2rem;
+  font-size: 1.08rem;
+}
+
+========
+.page-header p {
+  max-width: 780px;
+  margin: 0 auto;
+  font-size: 1.06rem;
+}
+
+>>>>>>> Stashed changes
 .panel-box {
   background: rgba(4, 30, 66, 0.91);
   backdrop-filter: blur(4px);
@@ -252,6 +516,10 @@ nav a.active {
 /* --------------------------------------------------------------------------
    4. BUTTONS & INTERACTIVE LINKS
    -------------------------------------------------------------------------- */
+<<<<<<< Updated upstream
+=======
+>>>>>>>> main:css/style.css
+>>>>>>> Stashed changes
 .gold-btn {
   display: inline-block;
   padding: 0.85rem 1.8rem;
@@ -274,12 +542,146 @@ nav a.active {
   box-shadow: 6px 6px 0 var(--shadow-thick);
 }
 
+<<<<<<< Updated upstream
+.outline-btn {
+  display: inline-block;
+  padding: 0.65rem 1.3rem;
+=======
+<<<<<<<< HEAD:css/styles.css
+/* VIEWSPACE-INSPIRED MULTI-WAVELENGTH SLIDER SECTION */
+.wavelength-section {
+  position: relative;
+  z-index: 5;
+  max-width: 1200px;
+  margin: 4.5rem auto;
+  padding: 0 5%;
+}
+
+.wavelength-panel {
+  background: rgba(4, 30, 66, 0.94);
+  border: 2px solid var(--gold-main);
+  padding: 2.5rem;
+  box-shadow: 12px 12px 0 var(--shadow-thick);
+}
+
+.wavelength-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 2rem;
+}
+
+.wavelength-header h2 {
+  font-size: 2.2rem;
+  margin: 0.3rem 0 0.7rem;
+}
+
+.spectrum-viewer {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  border: 2px solid var(--gold-light);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--bg-abyss);
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.spectrum-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: clip-path;
+}
+
+.spectrum-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* Andromeda Galaxy Spectrum Treatments */
+.img-visible {
+  filter: contrast(1.06) saturate(1.1) brightness(1.02);
+}
+
+.img-xray {
+  filter: hue-rotate(190deg) saturate(2.5) contrast(1.38) brightness(1.08);
+}
+
+.img-multi {
+  filter: hue-rotate(315deg) saturate(2.05) contrast(1.3) brightness(1.08);
+}
+
+/* Spectrum Zone Labels inside the viewer */
+.zone-badge {
+  position: absolute;
+  top: 14px;
+  padding: 0.35rem 0.85rem;
+  background: rgba(1, 8, 20, 0.88);
+>>>>>>> Stashed changes
+  border: 1px solid var(--gold-main);
+  background: var(--bg-abyss);
+  color: var(--gold-light);
+<<<<<<< Updated upstream
+=======
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.15rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.spectrum-viewer:hover .slider-knob,
+.spectrum-viewer.dragging .slider-knob {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: var(--panel-oxford);
+}
+
+/* Controls & Live Wavelength Description */
+.spectrum-controls {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.range-track {
+  width: 100%;
+  max-width: 650px;
+  accent-color: var(--gold-light);
+  cursor: pointer;
+  height: 6px;
+}
+
+.spectrum-tabs {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.spec-btn {
+  background: var(--bg-abyss);
+  color: var(--text-silver);
+  border: 1px solid var(--gold-main);
+  padding: 0.55rem 1.2rem;
+========
 .outline-btn {
   display: inline-block;
   padding: 0.65rem 1.3rem;
   border: 1px solid var(--gold-main);
   background: var(--bg-abyss);
   color: var(--gold-light);
+>>>>>>>> main:css/style.css
+>>>>>>> Stashed changes
   font-family: 'Playfair Display', serif;
   font-size: 0.9rem;
   cursor: pointer;
@@ -287,17 +689,45 @@ nav a.active {
   box-shadow: 4px 4px 0 var(--shadow-thick);
 }
 
+<<<<<<< Updated upstream
 .outline-btn:hover,
 .outline-btn.active {
+=======
+<<<<<<<< HEAD:css/styles.css
+.spec-btn.active, .spec-btn:hover {
+========
+.outline-btn:hover,
+.outline-btn.active {
+>>>>>>>> main:css/style.css
+>>>>>>> Stashed changes
   background: var(--gold-main);
   color: var(--bg-abyss);
   font-weight: 700;
 }
 
+<<<<<<< Updated upstream
+=======
+<<<<<<<< HEAD:css/styles.css
+.spectrum-caption {
+  text-align: center;
+  max-width: 780px;
+  background: var(--bg-abyss);
+  border: 1px solid var(--gold-dark);
+  padding: 1rem 1.5rem;
+  font-size: 0.98rem;
+  color: var(--text-silver);
+}
+
+/* GALLERY ROOMS */
+.rooms {
+========
+>>>>>>> Stashed changes
 /* --------------------------------------------------------------------------
    5. EXHIBIT CARDS & STAT LISTS
    -------------------------------------------------------------------------- */
 .exhibit-grid {
+<<<<<<< Updated upstream
+=======
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
   gap: 2rem;
@@ -397,6 +827,147 @@ nav a.active {
   width: 100%;
   padding: 2rem;
   box-shadow: 12px 12px 0 var(--shadow-thick);
+>>>>>>>> main:css/style.css
+  position: relative;
+  z-index: 5;
+  max-width: 1200px;
+  margin: 4.5rem auto;
+  padding: 0 5%;
+}
+
+.rooms-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.rooms-header h2 {
+  font-size: 2.1rem;
+  margin-top: 0.3rem;
+}
+
+.room-list {
+>>>>>>> Stashed changes
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 2rem;
+}
+
+.exhibit-card {
+  background: var(--panel-oxford);
+  border: 2px solid var(--gold-main);
+  padding: 1.8rem 1.5rem;
+  text-align: center;
+  box-shadow: 8px 8px 0 var(--shadow-thick);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.exhibit-card:hover {
+  transform: translate(-4px, -4px);
+  border-color: var(--gold-light);
+  box-shadow: 12px 12px 0 var(--shadow-thick);
+}
+
+.exhibit-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border: 1px solid var(--gold-dark);
+  margin-bottom: 1.2rem;
+}
+
+.room-num,
+.badge-tag {
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--gold-main);
+  text-transform: uppercase;
+}
+
+.exhibit-card h3 {
+  font-size: 1.4rem;
+  margin: 0.6rem 0;
+}
+
+.exhibit-card p {
+  color: var(--text-silver);
+  font-size: 0.98rem;
+  margin-bottom: 1.2rem;
+}
+
+.stat-list {
+  list-style: none;
+  text-align: left;
+  background: var(--bg-abyss);
+  border: 1px solid var(--gold-dark);
+  padding: 0.8rem 1rem;
+  margin-bottom: 1.3rem;
+  font-size: 0.9rem;
+}
+
+<<<<<<< Updated upstream
+.stat-list li {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid rgba(188, 158, 112, 0.2);
+=======
+<<<<<<<< HEAD:css/styles.css
+.room-card a:hover {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+>>>>>>> Stashed changes
+}
+
+.stat-list li:last-child {
+  border-bottom: none;
+}
+
+.stat-list strong {
+  color: var(--gold-light);
+}
+
+/* --------------------------------------------------------------------------
+   6. EXHIBIT DETAIL MODAL POPUP
+   -------------------------------------------------------------------------- */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(1, 8, 20, 0.88);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+<<<<<<< Updated upstream
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-box {
+  background: var(--panel-oxford);
+  border: 2px solid var(--gold-light);
+  max-width: 760px;
+  width: 100%;
+  padding: 2rem;
+  box-shadow: 12px 12px 0 var(--shadow-thick);
+=======
+/* FOOTER: Minimalist Centered Museum Plaque */
+========
+.modal-close:hover {
+  background: var(--gold-main);
+  color: var(--bg-abyss);
+}
+
+/* --------------------------------------------------------------------------
+   7. SHARED FOOTER PLAQUE
+   -------------------------------------------------------------------------- */
+>>>>>>>> main:css/style.css
+footer {
+>>>>>>> Stashed changes
   position: relative;
   max-height: 90vh;
   overflow-y: auto;
@@ -447,6 +1018,39 @@ footer {
   text-underline-offset: 4px;
 }
 
+<<<<<<< Updated upstream
+.ai-disclosure {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--text-silver);
+  opacity: 0.75;
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   8. RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+=======
+<<<<<<<< HEAD:css/styles.css
+>>>>>>> Stashed changes
+@media (max-width: 850px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .brand {
+    font-size: 2rem;
+    letter-spacing: 3px;
+  }
+
+<<<<<<< Updated upstream
+  .logo-frame {
+    width: 50px;
+    height: 50px;
+=======
+  nav.is-open {
+    display: flex;
+========
 .ai-disclosure {
   margin-top: 0.5rem;
   font-size: 0.78rem;
@@ -471,6 +1075,27 @@ footer {
   .logo-frame {
     width: 50px;
     height: 50px;
+  }
+
+  .page-header {
+    padding: 1.6rem 1.2rem;
+  }
+
+  .page-header h1 {
+    font-size: 2rem;
+  }
+  .logo-frame,
+  .logo-frame canvas,
+  .logo-frame svg,
+  #rawLogoImg {
+    width: 50px;
+    height: 50px;
+  }
+  
+.spectrum-viewer {
+    height: 320px;
+>>>>>>>> main:css/style.css
+>>>>>>> Stashed changes
   }
 
   .page-header {
